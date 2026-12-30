@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Broke Claus: Going Indie 🎁 — The Funniest Santa</title>
+<style>
+  :root {
+    --bg-deep: #0b1021;
+    --bg-panel: #131b33;
+    --bg-card: #1a2442;
+    --accent-red: #e63946;
+    --accent-gold: #ffb703;
+    --accent-mint: #4cc9f0;
+    --accent-pink: #ff85a1;
+    --accent-green: #52b788;
+    --text-main: #f8f9fa;
+    --text-muted: #a9b4d0;
+    --border-soft: rgba(255,255,255,0.12);
+    --shadow-lg: 0 24px 60px rgba(0,0,0,0.55);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 0%, #1b284d 0%, #090d1a 70%);
+    color: var(--text-main);
+    font-family: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 16px 26px;
+    gap: 12px;
+  }
+
+  /* Header */
+  .top-bar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge-fired {
+    background: linear-gradient(135deg, #ff5d8f, #d90429);
+    color: #fff;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transform: rotate(-5deg);
+    box-shadow: 0 4px 14px rgba(217,4,41,0.45);
+    border: 2px solid #ffe5ec;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-size: clamp(20px, 2.7vw, 30px);
+    letter-spacing: 0.4px;
+    line-height: 1.05;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.45);
+  }
+  .title-wrap h1 span { color: var(--accent-gold); }
+  .title-wrap p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .top-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-pill {
+    background: rgba(19,27,51,0.92);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .stat-pill .val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--accent-gold);
+  }
+  .stat-pill.danger .val { color: #ff6b81; }
+  .stat-pill.good .val { color: #70e000; }
+
+  .btn-icon {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .btn-icon:hover { transform: translateY(-1px); background: #24335c; border-color: var(--accent-gold); }
+  .btn-icon.active { background: #30477e; border-color: var(--accent-gold); color: var(--accent-gold); }
+
+  /* Chapter Navigation */
+  .scene-nav {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .scene-btn {
+    border: 1px solid var(--border-soft);
+    background: rgba(19, 27, 51, 0.85);
+    color: var(--text-muted);
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .18s ease;
+  }
+  .scene-btn:hover {
+    color: #fff;
+    border-color: rgba(255,183,3,0.6);
+    transform: translateY(-1px);
+  }
+  .scene-btn.active {
+    background: linear-gradient(135deg, #d62828, #9b2226);
+    color: #fff;
+    border-color: #ffd166;
+    box-shadow: 0 8px 22px rgba(214,40,40,0.4);
+  }
+  .scene-btn .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.16);
+    font-size: 11px;
+  }
+
+  .auto-btn {
+    background: linear-gradient(135deg, #ffb703, #fb8500);
+    color: #161a1d;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 15px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(251,133,0,0.35);
+    transition: transform .15s, filter .15s;
+  }
+  .auto-btn:hover { transform: translateY(-1px) scale(1.02); filter: brightness(1.06); }
+  .auto-btn.playing {
+    background: linear-gradient(135deg, #52b788, #2d6a4f);
+    color: #fff;
+  }
+
+  /* Main Stage */
+  .stage-shell {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    aspect-ratio: 1200 / 610;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.14);
+    box-shadow: var(--shadow-lg);
+    background: #0d1428;
+    user-select: none;
+  }
+
+  .stage-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  #fxCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  /* Interactive HUD overlays inside stage */
+  .stage-hud-top {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    gap: 12px;
+    z-index: 6;
+  }
+
+  .chapter-tag {
+    background: rgba(11, 16, 33, 0.82);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(255, 183, 3, 0.6);
+    border-radius: 12px;
+    padding: 7px 13px;
+    max-width: 440px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .chapter-tag .kicker {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--accent-gold);
+    font-weight: 900;
+  }
+  .chapter-tag .headline {
+    font-size: clamp(13px, 1.5vw, 17px);
+    font-weight: 900;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  .indie-meter-box {
+    pointer-events: auto;
+    background: rgba(11,16,33,0.84);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 7px 12px;
+    min-width: 210px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .indie-meter-box .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #dce4f7;
+    margin-bottom: 5px;
+  }
+  .meter-track {
+    height: 11px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6b6b, #ffb703, #70e000);
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+
+  /* Wallet Close-Up Card (Scene 3) */
+  .wallet-popup {
+    position: absolute;
+    right: 22px;
+    top: 84px;
+    width: min(310px, 34%);
+    background: linear-gradient(160deg, #2b1d18, #19110e);
+    border: 3px solid #c9925e;
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.65);
+    z-index: 8;
+    opacity: 0;
+    transform: translateY(18px) scale(0.9) rotate(2deg);
+    pointer-events: none;
+    transition: all .32s cubic-bezier(.22,1.2,.36,1);
+  }
+  .wallet-popup.show {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(1.5deg);
+    pointer-events: auto;
+  }
+  .wallet-popup h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    color: #ffd166;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wallet-interior {
+    background: #120c0a;
+    border: 2px dashed rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 102px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .wallet-zero {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ff595e;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(255,89,94,0.45);
+  }
+  .wallet-loot-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+  }
+  .loot-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 10.5px;
+    color: #f8edeb;
+    animation: popIn .25s ease;
+  }
+
+  /* Speech Bubble Overlay */
+  .speech-bubble {
+    position: absolute;
+    background: #fffdf7;
+    color: #181a24;
+    border: 3px solid #181a24;
+    border-radius: 20px;
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: clamp(12px, 1.3vw, 15px);
+    line-height: 1.25;
+    max-width: 310px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    z-index: 7;
+    pointer-events: none;
+    transition: left .4s ease, top .4s ease, opacity .25s ease, transform .25s ease;
+  }
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: 34px;
+    width: 18px;
+    height: 18px;
+    background: #fffdf7;
+    border-right: 3px solid #181a24;
+    border-bottom: 3px solid #181a24;
+    transform: rotate(45deg);
+  }
+  .speech-bubble.thought {
+    border-style: dashed;
+    background: #f0f7ff;
+  }
+  .speech-bubble.thought::after {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2.5px dashed #181a24;
+    bottom: -18px;
+    transform: none;
+  }
+  .speech-bubble.shout {
+    background: #ffe169;
+    border-color: #9d0208;
+    color: #370617;
+  }
+  .speech-bubble.shout::after {
+    background: #ffe169;
+    border-color: #9d0208;
+  }
+
+  /* Cinematic Subtitle Bar */
+  .subtitle-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: min(88%, 860px);
+    background: rgba(6, 9, 18, 0.86);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: clamp(12px, 1.35vw, 15px);
+    font-weight: 700;
+    color: #fff3b0;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    z-index: 8;
+    pointer-events: none;
+    letter-spacing: 0.2px;
+  }
+
+  /* Action Dock below stage */
+  .action-dock {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(19, 27, 51, 0.9);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 11px 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  }
+
+  .primary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .act-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 900;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #fff;
+    background: #2b3c6b;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.35);
+    transition: transform .08s, box-shadow .08s, filter .15s;
+  }
+  .act-btn:hover { filter: brightness(1.08); }
+  .act-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+  .act-btn.bread { background: linear-gradient(135deg, #dda15e, #bc6c25); }
+  .act-btn.wallet { background: linear-gradient(135deg, #e63946, #9d0208); }
+  .act-btn.scrub { background: linear-gradient(135deg, #00b4d8, #0077b6); }
+  .act-btn.indie { background: linear-gradient(135deg, #70e000, #38b000); color: #0e1e08; }
+  .act-btn.slip { background: linear-gradient(135deg, #ff758f, #c9184a); }
+  .act-btn.pulse {
+    animation: btnPulse 1.4s ease-in-out infinite;
+    outline: 2px solid #ffd166;
+    outline-offset: 2px;
+  }
+
+  .hint-line {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .kbd {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #fff;
+  }
+
+  /* News Ticker */
+  .ticker {
+    width: 100%;
+    max-width: 1200px;
+    background: #10172b;
+    border: 1px solid rgba(255,183,3,0.35);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    font-size: 12.5px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .ticker-label {
+    background: var(--accent-red);
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 7px 12px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .ticker-track {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 7px 0;
+  }
+  .ticker-text {
+    display: inline-block;
+    padding-left: 100%;
+    color: #e9eefb;
+    animation: tickerMove 38s linear infinite;
+  }
+  .ticker:hover .ticker-text { animation-play-state: paused; }
+
+  /* Pink Slip Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 18, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .pink-slip-paper {
+    background: linear-gradient(180deg, #ffe5ec 0%, #ffc2d1 100%);
+    color: #2b141a;
+    max-width: 520px;
+    width: 100%;
+    border-radius: 10px;
+    padding: 26px 28px 22px;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+    border: 3px dashed #c9184a;
+    transform: rotate(-1.2deg);
+    position: relative;
+    font-family: 'Georgia', serif;
+  }
+  .stamp-fired {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    border: 4px solid #b5172e;
+    color: #b5172e;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    transform: rotate(14deg);
+    border-radius: 6px;
+    opacity: 0.88;
+  }
+  .pink-slip-paper h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+  .pink-slip-paper .sub {
+    font-size: 12px;
+    color: #6b2437;
+    margin-bottom: 14px;
+    font-family: ui-monospace, monospace;
+  }
+  .pink-slip-paper ul {
+    margin: 10px 0 16px;
+    padding-left: 18px;
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  .pink-slip-paper .sig {
+    border-top: 1px solid #9d4e61;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+  }
+  .close-slip-btn {
+    background: #800f2f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .close-slip-btn:hover { background: #a4133c; }
+
+  /* SVG Animations */
+  @keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; filter: drop-shadow(0 0 8px #ff6b81); }
+    20%, 24%, 55% { opacity: 0.45; filter: none; }
+  }
+  @keyframes steamRise {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    35% { opacity: 0.65; }
+    100% { transform: translateY(-28px) scale(1.25); opacity: 0; }
+  }
+  @keyframes chewBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+  @keyframes breadLift {
+    0%, 100% { transform: rotate(-14deg) translate(0,0); }
+    45% { transform: rotate(-38deg) translate(-12px,-26px); }
+    58% { transform: rotate(-32deg) translate(-10px,-22px); }
+  }
+  @keyframes walletShake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-8deg) translateY(-4px); }
+    40% { transform: rotate(9deg) translateY(-2px); }
+    60% { transform: rotate(-7deg) translateY(-3px); }
+    80% { transform: rotate(6deg); }
+  }
+  @keyframes mothFly {
+    0% { transform: translate(0,0) rotate(-8deg); opacity: 0; }
+    10% { opacity: 1; }
+    25% { transform: translate(45px,-38px) rotate(12deg); }
+    50% { transform: translate(92px,-12px) rotate(-14deg); }
+    75% { transform: translate(135px,-58px) rotate(18deg); }
+    100% { transform: translate(195px,-88px) rotate(4deg); opacity: 0.1; }
+  }
+  @keyframes wingFlap {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.28); }
+  }
+  @keyframes scrubFast {
+    0%, 100% { transform: translate(0,0) rotate(-6deg); }
+    50% { transform: translate(22px,-6px) rotate(8deg); }
+  }
+  @keyframes towerWobble {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.8deg); }
+  }
+  @keyframes flyBuzz {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(14px,-10px); }
+    50% { transform: translate(-8px,-18px); }
+    75% { transform: translate(-18px,4px); }
+    100% { transform: translate(0,0); }
+  }
+  @keyframes repoDrive {
+    0% { transform: translateX(0px); }
+    100% { transform: translateX(280px); }
+  }
+  @keyframes indieZoom {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-16px) rotate(2deg); }
+  }
+  @keyframes pigeonPeck {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    80% { transform: rotate(28deg) translateY(5px); }
+    90% { transform: rotate(0deg); }
+  }
+  @keyframes blinkEye {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+  @keyframes paperFloat {
+    0%, 100% { transform: translateY(0) rotate(-14deg); }
+    50% { transform: translateY(-5px) rotate(-9deg); }
+  }
+  @keyframes btnPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.045); }
+  }
+  @keyframes popIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes tickerMove {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .neon-sign { animation: neonFlicker 4.5s infinite; }
+  .steam-1 { animation: steamRise 2.4s ease-out infinite; }
+  .steam-2 { animation: steamRise 2.4s ease-out 0.8s infinite; }
+  .steam-3 { animation: steamRise 2.4s ease-out 1.6s infinite; }
+  .eye-blink { transform-box: fill-box; transform-origin: center; animation: blinkEye 4.2s infinite; }
+  .pigeon { transform-box: fill-box; transform-origin: bottom center; animation: pigeonPeck 3.2s infinite; cursor: pointer; }
+  .pink-slip-ground { transform-box: fill-box; transform-origin: center; animation: paperFloat 3.5s ease-in-out infinite; cursor: pointer; }
+  .fly-dot { animation: flyBuzz 2.1s linear infinite; }
+  .dish-tower { transform-box: fill-box; transform-origin: bottom center; animation: towerWobble 2.8s ease-in-out infinite; }
+  .lamp-glow { transition: opacity .25s ease; }
+
+  /* Scene-driven character classes */
+  .state-chew { transform-box: fill-box; transform-origin: center; animation: chewBob 0.55s ease-in-out infinite; }
+  .bread-arm-anim { transform-box: fill-box; transform-origin: 15% 85%; animation: breadLift 2.4s ease-in-out infinite; }
+  .wallet-shake-anim { transform-box: fill-box; transform-origin: center; animation: walletShake 0.45s ease-in-out 2; }
+  .wallet-moth { animation: mothFly 2.8s ease-out infinite; }
+  .moth-wing { transform-box: fill-box; transform-origin: center; animation: wingFlap 0.11s linear infinite; }
+  .scrub-arm-anim { transform-box: fill-box; transform-origin: 20% 50%; animation: scrubFast 0.24s ease-in-out infinite; }
+  .scrub-arm-turbo { transform-box: fill-box; transform-origin: 20% 50%; animation: scrubFast 0.11s ease-in-out infinite; }
+  .repo-drive { animation: repoDrive 6.5s ease-in-out infinite alternate; }
+  .indie-sleigh-anim { animation: indieZoom 1.9s ease-in-out infinite; }
+
+  /* Utility hide */
+  .hidden { display: none !important; }
+
+  @media (max-width: 760px) {
+    .wallet-popup { display: none; }
+    .wallet-popup.show { display: block; width: 46%; right: 10px; top: 72px; }
+    .indie-meter-box { min-width: 150px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="badge-fired">PINK SLIP!</div>
+      <div class="title-wrap">
+        <h1>Broke Claus: <span>Going Indie</span> 🎁</h1>
+        <p>Fired by Santa Inc. • Living on Bread &amp; Instant Noodles • Washing Dishes for the Children</p>
+      </div>
+    </div>
+
+    <div class="top-stats">
+      <div class="stat-pill danger">👛 Wallet: <span class="val" id="walletVal">$0.00</span></div>
+      <div class="stat-pill">🍞 Bread Bites: <span class="val" id="breadVal">0</span></div>
+      <div class="stat-pill">🍽️ Dishes Washed: <span class="val" id="dishVal">0</span></div>
+      <div class="stat-pill good">💡 Indie Fund: <span class="val" id="fundVal">$0.00</span></div>
+      <button class="btn-icon" id="soundBtn" title="Toggle funny sound effects (M)">🔇 SFX Off</button>
+    </div>
+  </header>
+
+  <!-- SCENE PILLS -->
+  <nav class="scene-nav">
+    <div class="pills">
+      <button class="scene-btn" data-scene="1"><span class="num">1</span> Fired &amp; Repo'd</button>
+      <button class="scene-btn active" data-scene="2"><span class="num">2</span> Roadside Bread</button>
+      <button class="scene-btn" data-scene="3"><span class="num">3</span> Empty Wallet</button>
+      <button class="scene-btn" data-scene="4"><span class="num">4</span> Doing Dishes</button>
+      <button class="scene-btn" data-scene="5"><span class="num">5</span> Going Indie!</button>
+    </div>
+    <button class="auto-btn" id="autoPlayBtn">▶ Play Full Comedy</button>
+  </nav>
+
+  <!-- MAIN ANIMATED STAGE -->
+  <main class="stage-shell" id="stageShell">
+    <div class="stage-hud-top">
+      <div class="chapter-tag">
+        <div class="kicker" id="chapterKicker">ACT II • ROCK BOTTOM</div>
+        <div class="headline" id="chapterHeadline">Eating Stale Bread Under an Old Blanket</div>
+      </div>
+
+      <div class="indie-meter-box">
+        <div class="row">
+          <span>INDIE LAUNCH METER</span>
+          <span id="meterPct">0%</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Speech Bubble -->
+    <div class="speech-bubble thought" id="speechBubble" style="left: 33%; top: 18%;">
+      Remember milk &amp; cookies? Now it's crust &amp; curb puddles.
+    </div>
+
+    <!-- Wallet Close-Up Popup (Act 3) -->
+    <aside class="wallet-popup" id="walletPopup">
+      <h3>
+        <span>👛 Wallet Inspection</span>
+        <span style="color:#ff595e;">DECLINED</span>
+      </h3>
+      <div class="wallet-interior">
+        <div class="wallet-zero" id="walletZeroText">$0.00</div>
+        <div style="text-align:center;color:#d6ccc2;font-size:10.5px;">*a moth quietly coughs*</div>
+        <div class="wallet-loot-list" id="walletLootList">
+          <span class="loot-chip">🕸️ 1x Cobweb</span>
+          <span class="loot-chip">📄 Pink Slip</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:#edede9;">
+        <span>Found so far: <b id="lootCount">2</b> tragic items</span>
+        <span style="color:#ffb703;cursor:pointer;text-decoration:underline;" id="miniShakeLink">Shake again!</span>
+      </div>
+    </aside>
+
+    <!-- Subtitle Bar -->
+    <div class="subtitle-bar" id="subtitleBar">
+      Narrator: After 1,700 years of unpaid overtime, Santa Inc. replaced him with a drone. He now eats plain bread under his blanket.
+    </div>
+
+    <!-- THE HERO SVG SCENE -->
+    <svg class="stage-svg" id="sceneSvg" viewBox="0 0 1200 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Funny animated cartoon of fired Santa Claus eating bread on the roadside under an old blanket, checking his empty wallet, and washing dishes to go indie">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a1026"/>
+          <stop offset="55%" stop-color="#192447"/>
+          <stop offset="100%" stop-color="#2c3558"/>
+        </linearGradient>
+        <linearGradient id="indieSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#140c36"/>
+          <stop offset="50%" stop-color="#3c1b5c"/>
+          <stop offset="100%" stop-color="#e76f51"/>
+        </linearGradient>
+        <radialGradient id="lampGlowGrad" cx="50%" cy="10%" r="72%">
+          <stop offset="0%" stop-color="#ffe599" stop-opacity="0.62"/>
+          <stop offset="45%" stop-color="#ffb703" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#ffb703" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="asphaltGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#252938"/>
+          <stop offset="100%" stop-color="#141722"/>
+        </linearGradient>
+        <linearGradient id="snowSidewalk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dce7f7"/>
+          <stop offset="100%" stop-color="#9cb0cf"/>
+        </linearGradient>
+        <linearGradient id="dinerWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3d4b6e"/>
+          <stop offset="100%" stop-color="#25304a"/>
+        </linearGradient>
+        <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffe08a"/>
+          <stop offset="100%" stop-color="#f4a261"/>
+        </linearGradient>
+        <pattern id="blanketPlaid" width="28" height="28" patternUnits="userSpaceOnUse">
+          <rect width="28" height="28" fill="#5c6b4d"/>
+          <rect x="0" y="10" width="28" height="5" fill="#465339" opacity="0.75"/>
+          <rect x="10" y="0" width="5" height="28" fill="#465339" opacity="0.75"/>
+          <rect x="0" y="21" width="28" height="2" fill="#9c4146" opacity="0.65"/>
+          <rect x="21" y="0" width="2" height="28" fill="#9c4146" opacity="0.65"/>
+        </pattern>
+        <linearGradient id="suitRed" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d62828"/>
+          <stop offset="100%" stop-color="#8c1616"/>
+        </linearGradient>
+        <linearGradient id="breadCrust" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e3b174"/>
+          <stop offset="100%" stop-color="#9f6528"/>
+        </linearGradient>
+        <linearGradient id="sinkMetal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#cfd8e3"/>
+          <stop offset="100%" stop-color="#6c7a89"/>
+        </linearGradient>
+        <linearGradient id="waterFoam" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#90e0ef"/>
+          <stop offset="50%" stop-color="#caf0f8"/>
+          <stop offset="100%" stop-color="#48cae4"/>
+        </linearGradient>
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- 1. SKY -->
+      <rect id="skyRect" x="0" y="0" width="1200" height="420" fill="url(#skyGrad)"/>
+
+      <!-- Stars -->
+      <g fill="#fff8d6" opacity="0.85">
+        <circle cx="88" cy="64" r="1.8"/><circle cx="152" cy="112" r="1.3"/>
+        <circle cx="235" cy="48" r="2.2"/><circle cx="310" cy="130" r="1.4"/>
+        <circle cx="425" cy="70" r="1.8"/><circle cx="540" cy="52" r="2"/>
+        <circle cx="660" cy="96" r="1.4"/><circle cx="780" cy="44" r="2.2"/>
+        <circle cx="890" cy="82" r="1.6"/><circle cx="1020" cy="55" r="2.1"/>
+        <circle cx="1115" cy="110" r="1.7"/><circle cx="1160" cy="50" r="1.5"/>
+        <circle cx="65" cy="168" r="1.5"/><circle cx="490" cy="148" r="1.3"/>
+      </g>
+
+      <!-- Crescent Moon -->
+      <g transform="translate(1070, 96)">
+        <circle cx="0" cy="0" r="36" fill="#fff3b0" filter="url(#softGlow)"/>
+        <circle cx="14" cy="-9" r="31" fill="#101833"/>
+      </g>
+
+      <!-- Distant Snowy Hills & Corporate North Pole HQ -->
+      <path d="M0 365 Q160 295 340 345 T720 330 T1200 355 L1200 420 L0 420 Z" fill="#1b2645"/>
+      <!-- Santa Inc. Tower -->
+      <g id="santaIncTower" transform="translate(92, 165)">
+        <rect x="0" y="38" width="118" height="190" fill="#1e2a4a" stroke="#10172b" stroke-width="3"/>
+        <rect x="18" y="8" width="82" height="32" fill="#253459" stroke="#10172b" stroke-width="3"/>
+        <line x1="59" y1="-22" x2="59" y2="8" stroke="#6c7a9c" stroke-width="3"/>
+        <circle cx="59" cy="-24" r="4" fill="#ff4d6d"/>
+        <!-- Windows -->
+        <g fill="#6d82b0" opacity="0.55">
+          <rect x="16" y="54" width="14" height="14"/><rect x="40" y="54" width="14" height="14"/><rect x="64" y="54" width="14" height="14"/><rect x="88" y="54" width="14" height="14"/>
+          <rect x="16" y="82" width="14" height="14"/><rect x="40" y="82" width="14" height="14" fill="#ffd166" opacity="0.9"/><rect x="64" y="82" width="14" height="14"/><rect x="88" y="82" width="14" height="14"/>
+          <rect x="16" y="110" width="14" height="14" fill="#ffd166" opacity="0.7"/><rect x="40" y="110" width="14" height="14"/><rect x="64" y="110" width="14" height="14" fill="#ffd166" opacity="0.8"/><rect x="88" y="110" width="14" height="14"/>
+          <rect x="16" y="138" width="14" height="14"/><rect x="40" y="138" width="14" height="14"/><rect x="64" y="138" width="14" height="14"/><rect x="88" y="138" width="14" height="14" fill="#ff595e" opacity="0.85"/>
+        </g>
+        <!-- Corporate Sign -->
+        <rect x="6" y="16" width="106" height="19" rx="3" fill="#b5172e" stroke="#ffe5ec" stroke-width="1.5"/>
+        <text x="59" y="29" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="900" font-family="Trebuchet MS, sans-serif">SANTA INC. HQ</text>
+      </g>
+
+      <!-- Pine Trees Background -->
+      <g fill="#162b38" stroke="#0d1b24" stroke-width="2">
+        <polygon points="245,355 270,280 295,355"/>
+        <polygon points="251,330 270,262 289,330"/>
+        <polygon points="285,360 315,270 345,360"/>
+        <polygon points="1095,360 1125,270 1155,360"/>
+        <polygon points="1135,365 1162,292 1189,365"/>
+      </g>
+
+      <!-- Snow on Pine Tips -->
+      <g fill="#cde0f5" opacity="0.8">
+        <polygon points="258,298 270,262 282,298 270,290"/>
+        <polygon points="300,305 315,270 330,305 315,297"/>
+        <polygon points="1110,305 1125,270 1140,305 1125,297"/>
+      </g>
+
+      <!-- 2. MIDGROUND: ROADSIDE DINER ("FROSTY'S 24H NOODLES") -->
+      <g id="dinerBuilding" transform="translate(655, 165)">
+        <!-- Building body -->
+        <rect x="0" y="38" width="420" height="202" rx="6" fill="url(#dinerWall)" stroke="#141a2b" stroke-width="4"/>
+        <!-- Snow roof drift -->
+        <path d="M-8 42 Q40 20 110 34 T260 28 T428 40 L424 52 L-6 52 Z" fill="#e6effc" stroke="#8ea4c9" stroke-width="2"/>
+        <!-- Striped Awning -->
+        <g>
+          <path d="M12 104 L408 104 L424 142 L-4 142 Z" fill="#c1121f" stroke="#141a2b" stroke-width="3"/>
+          <path d="M55 104 L95 104 L98 142 L45 142 Z" fill="#f8f9fa"/>
+          <path d="M135 104 L175 104 L180 142 L127 142 Z" fill="#f8f9fa"/>
+          <path d="M215 104 L255 104 L262 142 L209 142 Z" fill="#f8f9fa"/>
+          <path d="M295 104 L335 104 L344 142 L291 142 Z" fill="#f8f9fa"/>
+          <path d="M375 104 L408 104 L424 142 L371 142 Z" fill="#f8f9fa"/>
+        </g>
+        <!-- Neon Roof Sign -->
+        <g class="neon-sign">
+          <rect x="64" y="-18" width="292" height="48" rx="10" fill="#18122b" stroke="#ff6b81" stroke-width="4"/>
+          <text x="210" y="6" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="900" letter-spacing="1.2">FROSTY'S 24H NOODLES</text>
+          <text x="210" y="23" text-anchor="middle" fill="#ff8fab" font-size="11" font-weight="800" letter-spacing="1.6">NO CASH? WASH DISHES!</text>
+        </g>
+        <!-- Warm Diner Window -->
+        <rect x="26" y="156" width="180" height="72" rx="6" fill="url(#windowGlow)" stroke="#141a2b" stroke-width="4"/>
+        <line x1="116" y1="156" x2="116" y2="228" stroke="#141a2b" stroke-width="3"/>
+        <text x="71" y="185" text-anchor="middle" fill="#7f1d1d" font-size="11" font-weight="900">RAMEN</text>
+        <text x="71" y="200" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="900">$0.99</text>
+        <text x="160" y="186" text-anchor="middle" fill="#1d3557" font-size="10.5" font-weight="900">BREAD</text>
+        <text x="160" y="201" text-anchor="middle" fill="#1d3557" font-size="12" font-weight="900">$0.25</text>
+        <!-- Angry Manager Silhouette inside window (Act 4) -->
+        <g id="dinerManager" class="hidden" transform="translate(132, 165)">
+          <circle cx="24" cy="22" r="14" fill="#3a2127"/>
+          <rect x="10" y="34" width="28" height="28" rx="6" fill="#3a2127"/>
+          <polygon points="36,24 62,14 62,34" fill="#e63946" stroke="#141a2b" stroke-width="2"/>
+          <circle cx="20" cy="20" r="2" fill="#ffe5ec"/>
+          <circle cx="29" cy="20" r="2" fill="#ffe5ec"/>
+        </g>
+
+        <!-- Dishwashing Service Door / Window -->
+        <rect x="236" y="148" width="162" height="92" rx="4" fill="#1b263b" stroke="#141a2b" stroke-width="4"/>
+        <rect x="248" y="156" width="138" height="36" fill="#415a77" stroke="#141a2b" stroke-width="2"/>
+        <text x="317" y="179" text-anchor="middle" fill="#caf0f8" font-size="11.5" font-weight="900" letter-spacing="0.8">DISH PIT • STAFF ONLY</text>
+        <!-- Help Wanted Sign -->
+        <g transform="translate(198, 200) rotate(-7)">
+          <rect x="0" y="0" width="52" height="34" fill="#ffe169" stroke="#141a2b" stroke-width="2"/>
+          <text x="26" y="14" text-anchor="middle" fill="#9d0208" font-size="7.5" font-weight="900">HIRING</text>
+          <text x="26" y="25" text-anchor="middle" fill="#141a2b" font-size="7" font-weight="800">SCRUBBER</text>
+        </g>
+      </g>
+
+      <!-- 3. GROUND: SIDEWALK, CURB, ASPHALT -->
+      <rect x="0" y="395" width="1200" height="44" fill="url(#snowSidewalk)"/>
+      <rect x="0" y="438" width="1200" height="16" fill="#8b9ab8" stroke="#1b2338" stroke-width="2"/>
+      <rect x="0" y="454" width="1200" height="156" fill="url(#asphaltGrad)"/>
+      <!-- Dashed road line -->
+      <g stroke="#d4a017" stroke-width="5" stroke-dasharray="46 38" opacity="0.55">
+        <line x1="0" y1="560" x2="1200" y2="560"/>
+      </g>
+      <!-- Puddle reflection -->
+      <ellipse cx="485" cy="492" rx="125" ry="18" fill="#1c2a48" stroke="#456191" stroke-width="1.5" opacity="0.85"/>
+      <ellipse cx="485" cy="492" rx="88" ry="9" fill="#ffb703" opacity="0.18"/>
+
+      <!-- 4. STREETLAMP -->
+      <g id="streetLamp" style="cursor:pointer;">
+        <rect x="278" y="122" width="11" height="314" fill="#2c3549" stroke="#111625" stroke-width="2.5"/>
+        <rect x="266" y="422" width="35" height="16" rx="3" fill="#222a3d" stroke="#111625" stroke-width="2.5"/>
+        <path d="M283 130 Q283 96 325 96 L386 96" fill="none" stroke="#2c3549" stroke-width="10" stroke-linecap="round"/>
+        <path d="M368 94 L404 94 L396 112 L376 112 Z" fill="#1b2234" stroke="#111625" stroke-width="2"/>
+        <ellipse cx="386" cy="113" rx="12" ry="6" fill="#fff3b0" filter="url(#softGlow)"/>
+        <!-- Light Cone -->
+        <polygon id="lampCone" class="lamp-glow" points="374,114 398,114 585,495 190,495" fill="url(#lampGlowGrad)" pointer-events="none"/>
+      </g>
+
+      <!-- 5. ACT 1: REPO TOW TRUCK + SLEIGH -->
+      <g id="repoGroup" class="hidden repo-drive" transform="translate(30, 290)">
+        <!-- Tow Cable -->
+        <line x1="256" y1="88" x2="318" y2="108" stroke="#adb5bd" stroke-width="4" stroke-dasharray="8 4"/>
+        <!-- Sleigh being dragged -->
+        <g transform="translate(298, 68)">
+          <path d="M8 58 Q4 20 34 18 L52 18 Q58 46 88 46 L142 46 Q158 26 168 38 L156 64 L18 64 Z" fill="#b5172e" stroke="#141a2b" stroke-width="3.5"/>
+          <path d="M8 58 L168 58" stroke="#ffb703" stroke-width="4"/>
+          <path d="M4 72 L162 72 Q178 72 180 56" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+          <!-- REPO tag -->
+          <rect x="74" y="-8" width="76" height="28" rx="4" fill="#ffe169" stroke="#9d0208" stroke-width="3" transform="rotate(-10 112 6)"/>
+          <text x="112" y="10" text-anchor="middle" fill="#9d0208" font-size="13" font-weight="900" transform="rotate(-10 112 6)">REPO'D!</text>
+        </g>
+        <!-- Tow Truck -->
+        <g transform="translate(48, 22)">
+          <!-- Boom -->
+          <line x1="165" y1="42" x2="210" y2="66" stroke="#ffb703" stroke-width="9" stroke-linecap="round"/>
+          <line x1="165" y1="42" x2="210" y2="66" stroke="#141a2b" stroke-width="2"/>
+          <!-- Cab -->
+          <rect x="8" y="34" width="124" height="72" rx="10" fill="#ffb703" stroke="#141a2b" stroke-width="3.5"/>
+          <rect x="130" y="54" width="52" height="52" rx="6" fill="#2b2d42" stroke="#141a2b" stroke-width="3"/>
+          <rect x="24" y="46" width="56" height="30" rx="5" fill="#90e0ef" stroke="#141a2b" stroke-width="2.5"/>
+          <rect x="30" y="22" width="24" height="12" rx="4" fill="#ff4d6d"/>
+          <text x="106" y="88" text-anchor="middle" fill="#141a2b" font-size="10.5" font-weight="900">NORTH</text>
+          <text x="106" y="99" text-anchor="middle" fill="#141a2b" font-size="9" font-weight="900">TOWING</text>
+          <!-- Wheels -->
+          <circle cx="44" cy="110" r="19" fill="#1f2433" stroke="#0d111a" stroke-width="3"/>
+          <circle cx="44" cy="110" r="7" fill="#adb5bd"/>
+          <circle cx="152" cy="110" r="19" fill="#1f2433" stroke="#0d111a" stroke-width="3"/>
+          <circle cx="152" cy="110" r="7" fill="#adb5bd"/>
+          <!-- Headlight cone -->
+          <polygon points="8,76 -95,50 -95,112" fill="#fff3b0" opacity="0.22"/>
+        </g>
+      </g>
+
+      <!-- 6. SIDEWALK PROPS: Cardboard box, Pink Slip, Rudolph cameo, Pigeon -->
+      <!-- Cardboard Box ("PENSION PLAN") -->
+      <g id="pensionBox" transform="translate(152, 378)">
+        <polygon points="0,24 22,0 104,0 82,24" fill="#b08968" stroke="#141a2b" stroke-width="2.5"/>
+        <rect x="0" y="24" width="82" height="62" fill="#c69c72" stroke="#141a2b" stroke-width="3"/>
+        <polygon points="82,24 104,0 104,62 82,86" fill="#9c6644" stroke="#141a2b" stroke-width="3"/>
+        <text x="41" y="48" text-anchor="middle" fill="#3a2314" font-size="10.5" font-weight="900">SANTA</text>
+        <text x="41" y="61" text-anchor="middle" fill="#3a2314" font-size="9.5" font-weight="900">PENSION</text>
+        <text x="41" y="75" text-anchor="middle" fill="#9d0208" font-size="10" font-weight="900">(EMPTY)</text>
+      </g>
+
+      <!-- Clickable Pink Slip on Ground -->
+      <g id="groundPinkSlip" class="pink-slip-ground" transform="translate(242, 466)" title="Click to read Santa's Pink Slip!">
+        <rect x="0" y="0" width="56" height="36" rx="3" fill="#ff8fab" stroke="#800f2f" stroke-width="2.5"/>
+        <line x1="8" y1="10" x2="48" y2="10" stroke="#800f2f" stroke-width="2"/>
+        <line x1="8" y1="17" x2="40" y2="17" stroke="#800f2f" stroke-width="1.8"/>
+        <text x="28" y="30" text-anchor="middle" fill="#800f2f" font-size="8.5" font-weight="900">FIRED!</text>
+      </g>
+
+      <!-- Instant Noodle Cup beside Santa -->
+      <g id="noodleCup" transform="translate(566, 444)">
+        <!-- Steam -->
+        <path class="steam-1" d="M16 -2 Q10 -12 18 -20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="steam-2" d="M27 -4 Q33 -14 25 -24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="steam-3" d="M36 -2 Q30 -12 38 -20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Styrofoam Cup -->
+        <polygon points="4,6 46,6 40,50 10,50" fill="#f8f9fa" stroke="#141a2b" stroke-width="2.5"/>
+        <rect x="6" y="20" width="38" height="14" fill="#d62828"/>
+        <text x="25" y="30" text-anchor="middle" fill="#ffd166" font-size="8" font-weight="900">RAMEN</text>
+        <ellipse cx="25" cy="6" rx="21" ry="5" fill="#e9c46a" stroke="#141a2b" stroke-width="2"/>
+        <!-- Chopsticks -->
+        <line x1="18" y1="5" x2="44" y2="-16" stroke="#8d5524" stroke-width="3" stroke-linecap="round"/>
+        <line x1="25" y1="6" x2="49" y2="-12" stroke="#b07d4f" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <!-- Stray Pigeon (Clickable Easter Egg!) -->
+      <g id="pigeon" class="pigeon" transform="translate(632, 466)">
+        <ellipse cx="18" cy="20" rx="16" ry="12" fill="#7c8798" stroke="#141a2b" stroke-width="2.5"/>
+        <circle cx="8" cy="9" r="9" fill="#5e6b7c" stroke="#141a2b" stroke-width="2.5"/>
+        <circle cx="6" cy="7" r="2" fill="#ff9f1c"/>
+        <circle cx="6" cy="7" r="0.9" fill="#141a2b"/>
+        <polygon points="0,9 -9,12 0,14" fill="#ffb703" stroke="#141a2b" stroke-width="1.5"/>
+        <path d="M16 14 Q28 12 31 24 Q20 26 16 14 Z" fill="#98a2b3" stroke="#141a2b" stroke-width="1.5"/>
+        <line x1="14" y1="31" x2="12" y2="39" stroke="#e76f51" stroke-width="2.5"/>
+        <line x1="22" y1="31" x2="24" y2="39" stroke="#e76f51" stroke-width="2.5"/>
+      </g>
+
+      <!-- Rudolph Cameo ("Will Pull For Carrots") -->
+      <g id="rudolph" transform="translate(55, 368)">
+        <!-- Legs -->
+        <line x1="26" y1="82" x2="22" y2="112" stroke="#5a3825" stroke-width="6" stroke-linecap="round"/>
+        <line x1="42" y1="82" x2="46" y2="112" stroke="#5a3825" stroke-width="6" stroke-linecap="round"/>
+        <line x1="68" y1="82" x2="66" y2="112" stroke="#5a3825" stroke-width="6" stroke-linecap="round"/>
+        <line x1="80" y1="82" x2="84" y2="112" stroke="#5a3825" stroke-width="6" stroke-linecap="round"/>
+        <!-- Body -->
+        <ellipse cx="54" cy="64" rx="38" ry="24" fill="#8b5a3c" stroke="#141a2b" stroke-width="3"/>
+        <!-- Neck & Head -->
+        <path d="M22 52 L16 20 L34 22 L38 54 Z" fill="#8b5a3c" stroke="#141a2b" stroke-width="3"/>
+        <ellipse cx="18" cy="18" rx="18" ry="13" fill="#9c6644" stroke="#141a2b" stroke-width="3"/>
+        <!-- Antlers -->
+        <path d="M20 6 L12 -14 M15 -4 L6 -6 M28 6 L38 -14 M33 -4 L43 -6" stroke="#4a2e1d" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Glowing Red Nose -->
+        <circle cx="0" cy="20" r="6" fill="#ff2a4f" filter="url(#softGlow)"/>
+        <circle cx="14" cy="14" r="2.6" fill="#141a2b"/>
+        <!-- Cardboard Sign -->
+        <rect x="26" y="48" width="60" height="32" rx="2" fill="#e9c46a" stroke="#141a2b" stroke-width="2" transform="rotate(-6 56 64)"/>
+        <text x="56" y="61" text-anchor="middle" fill="#141a2b" font-size="7" font-weight="900" transform="rotate(-6 56 64)">WILL PULL</text>
+        <text x="56" y="72" text-anchor="middle" fill="#9d0208" font-size="7" font-weight="900" transform="rotate(-6 56 64)">4 CARROTS</text>
+      </g>
+
+      <!-- 7. ROADSIDE SANTA (Acts 1, 2, 3) -->
+      <g id="roadsideSanta" transform="translate(362, 260)">
+        <!-- Overturned Milk Crate Seat -->
+        <g transform="translate(34, 152)">
+          <rect x="0" y="0" width="96" height="62" rx="5" fill="#3a86ff" stroke="#141a2b" stroke-width="3.5"/>
+          <line x1="20" y1="0" x2="20" y2="62" stroke="#1f58b8" stroke-width="3"/>
+          <line x1="48" y1="0" x2="48" y2="62" stroke="#1f58b8" stroke-width="3"/>
+          <line x1="76" y1="0" x2="76" y2="62" stroke="#1f58b8" stroke-width="3"/>
+          <line x1="0" y1="22" x2="96" y2="22" stroke="#1f58b8" stroke-width="3"/>
+          <line x1="0" y1="42" x2="96" y2="42" stroke="#1f58b8" stroke-width="3"/>
+        </g>
+
+        <!-- Boots & Legs peeking beneath blanket -->
+        <rect x="26" y="190" width="38" height="22" rx="10" fill="#1e222e" stroke="#0d111a" stroke-width="3"/>
+        <rect x="86" y="190" width="42" height="22" rx="10" fill="#1e222e" stroke="#0d111a" stroke-width="3"/>
+        <rect x="116" y="186" width="14" height="10" rx="2" fill="#e9ecef" stroke="#0d111a" stroke-width="2"/> <!-- sock peeking out hole! -->
+
+        <!-- Red Santa Coat base -->
+        <ellipse cx="82" cy="136" rx="64" ry="62" fill="url(#suitRed)" stroke="#141a2b" stroke-width="4"/>
+        <!-- Belt (scuffed brass buckle) -->
+        <rect x="24" y="148" width="116" height="18" rx="4" fill="#1b1e28"/>
+        <rect x="68" y="144" width="28" height="26" rx="4" fill="none" stroke="#d4a017" stroke-width="5"/>
+
+        <!-- OLD PATCHED BLANKET covering Santa! -->
+        <g id="oldBlanket">
+          <path d="M18 90 Q10 132 16 188 L152 190 Q158 134 146 88 Q112 72 82 82 Q44 74 18 90 Z"
+                fill="url(#blanketPlaid)" stroke="#141a2b" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Frayed blanket fringes -->
+          <g stroke="#d6ccc2" stroke-width="2.5" stroke-linecap="round">
+            <line x1="22" y1="190" x2="18" y2="202"/><line x1="36" y1="190" x2="34" y2="203"/>
+            <line x1="54" y1="191" x2="52" y2="204"/><line x1="74" y1="191" x2="73" y2="202"/>
+            <line x1="94" y1="191" x2="96" y2="204"/><line x1="116" y1="191" x2="117" y2="203"/>
+            <line x1="138" y1="190" x2="142" y2="201"/>
+          </g>
+          <!-- Sewn patches -->
+          <rect x="34" y="138" width="24" height="22" rx="2" fill="#b08968" stroke="#141a2b" stroke-width="2" transform="rotate(-8 46 149)"/>
+          <path d="M36 140 L54 140 M36 156 L54 156" stroke="#3a2314" stroke-width="1.5" stroke-dasharray="3 3" transform="rotate(-8 46 149)"/>
+          <rect x="108" y="122" width="22" height="26" rx="2" fill="#9e2a2b" stroke="#141a2b" stroke-width="2" transform="rotate(10 119 135)"/>
+          <!-- Safety pin holding blanket closed -->
+          <path d="M74 96 L94 102" stroke="#dce4f7" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="74" cy="96" r="3" fill="#dce4f7" stroke="#141a2b" stroke-width="1.2"/>
+          <!-- Small hole revealing red coat underneath -->
+          <ellipse cx="62" cy="172" rx="8" ry="6" fill="#9b2226" stroke="#2d3a24" stroke-width="2"/>
+        </g>
+
+        <!-- Head & Beard -->
+        <g id="santaHead" class="state-chew">
+          <!-- Face -->
+          <circle cx="82" cy="54" r="38" fill="#ffcdb2" stroke="#141a2b" stroke-width="3.5"/>
+          <!-- Rosy cold cheeks -->
+          <ellipse cx="56" cy="60" rx="8" ry="5" fill="#ff758f" opacity="0.6"/>
+          <ellipse cx="108" cy="60" rx="8" ry="5" fill="#ff758f" opacity="0.6"/>
+          <!-- Eyes -->
+          <g id="santaEyes">
+            <g class="eye-blink">
+              <ellipse cx="67" cy="48" rx="6" ry="7" fill="#fff" stroke="#141a2b" stroke-width="2"/>
+              <circle id="pupilL" cx="68" cy="49" r="3" fill="#141a2b"/>
+            </g>
+            <g class="eye-blink">
+              <ellipse cx="97" cy="48" rx="6" ry="7" fill="#fff" stroke="#141a2b" stroke-width="2"/>
+              <circle id="pupilR" cx="98" cy="49" r="3" fill="#141a2b"/>
+            </g>
+          </g>
+          <!-- Eyebrows (change angle with emotion!) -->
+          <path id="browL" d="M56 38 Q67 34 75 40" fill="none" stroke="#f8f9fa" stroke-width="5" stroke-linecap="round"/>
+          <path id="browR" d="M89 40 Q97 34 108 38" fill="none" stroke="#f8f9fa" stroke-width="5" stroke-linecap="round"/>
+          <!-- Big Red Nose -->
+          <ellipse cx="82" cy="59" rx="10" ry="7" fill="#e63946" stroke="#141a2b" stroke-width="2.5"/>
+          <!-- Big Fluffy Beard -->
+          <path d="M40 60 Q32 108 82 126 Q132 108 124 60 Q108 76 82 72 Q56 76 40 60 Z"
+                fill="#f8f9fa" stroke="#141a2b" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Mustache -->
+          <path d="M82 65 Q64 59 48 73 Q64 81 82 71 Q100 81 116 73 Q100 59 82 65 Z"
+                fill="#ffffff" stroke="#141a2b" stroke-width="2.5"/>
+          <!-- Mouth expression -->
+          <ellipse id="santaMouth" cx="82" cy="79" rx="8" ry="5" fill="#7f1d1d" stroke="#141a2b" stroke-width="2"/>
+          <!-- Droopy Hat -->
+          <path d="M44 36 Q56 -12 118 0 Q148 12 152 44 L126 36 Z" fill="#c1121f" stroke="#141a2b" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="38" y="28" width="88" height="16" rx="8" fill="#f8f9fa" stroke="#141a2b" stroke-width="3"/>
+          <circle cx="152" cy="46" r="11" fill="#f8f9fa" stroke="#141a2b" stroke-width="3"/>
+          <!-- Tiny hat patch -->
+          <rect x="74" y="6" width="14" height="12" rx="2" fill="#e9c46a" stroke="#141a2b" stroke-width="1.5" transform="rotate(-14 81 12)"/>
+        </g>
+
+        <!-- PROP A: EATING BREAD ARM (Acts 1 & 2) -->
+        <g id="breadArmGroup" class="bread-arm-anim" transform="translate(106, 98)">
+          <!-- Sleeve + hand (bold cartoon outline) -->
+          <path d="M4 26 Q28 24 44 10" fill="none" stroke="#141a2b" stroke-width="26" stroke-linecap="round"/>
+          <path d="M4 26 Q28 24 44 10" fill="none" stroke="#9b2226" stroke-width="19" stroke-linecap="round"/>
+          <circle cx="46" cy="8" r="11" fill="#ffcdb2" stroke="#141a2b" stroke-width="2.5"/>
+          <!-- Slice of Bread with true bitten cutout! -->
+          <g id="breadSlice" transform="translate(30, -36) rotate(-14)" style="cursor:pointer;">
+            <path d="M18 11 Q16 3 24 3 Q38 4 36 18 L34 40 Q20 42 6 40 L6 20 Q12 20 13 14 Q16 14 18 11 Z"
+                  fill="url(#breadCrust)" stroke="#141a2b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M18 14 Q20 7 26 8 Q32 9 31 19 L30 35 L10 35 L10 22 Q15 22 15 17 Z" fill="#faedcd"/>
+            <!-- Subtle crumb dots -->
+            <circle cx="22" cy="24" r="1.3" fill="#cfa26b"/>
+            <circle cx="17" cy="29" r="1.1" fill="#cfa26b"/>
+            <circle cx="26" cy="18" r="1" fill="#cfa26b"/>
+          </g>
+        </g>
+
+        <!-- PROP B: EMPTY WALLET & ESCAPING MOTH (Act 3) -->
+        <g id="walletArmGroup" class="hidden" transform="translate(108, 102)">
+          <!-- Sleeve connecting body to wallet hand -->
+          <path d="M-12 22 Q2 28 18 24" fill="none" stroke="#141a2b" stroke-width="24" stroke-linecap="round"/>
+          <path d="M-12 22 Q2 28 18 24" fill="none" stroke="#9b2226" stroke-width="17" stroke-linecap="round"/>
+          <!-- Hand holding open wallet -->
+          <circle cx="18" cy="24" r="11" fill="#ffcdb2" stroke="#141a2b" stroke-width="2.5"/>
+          <g id="walletBody" class="wallet-shake-anim" transform="translate(12, -16)">
+            <path d="M0 10 L36 0 L72 10 L72 48 L36 58 L0 48 Z" fill="#582f0e" stroke="#141a2b" stroke-width="3"/>
+            <line x1="36" y1="0" x2="36" y2="58" stroke="#141a2b" stroke-width="2.5"/>
+            <!-- Tiny cobweb inside -->
+            <path d="M40 16 L66 14 M40 24 L68 28 M40 14 Q52 24 62 14 M44 26 Q54 32 64 26" stroke="#e9ecef" stroke-width="1.3" opacity="0.75" fill="none"/>
+            <!-- Declined Card sticking out -->
+            <rect x="6" y="14" width="24" height="16" rx="2" fill="#e63946" stroke="#141a2b" stroke-width="1.5"/>
+            <line x1="9" y1="22" x2="27" y2="22" stroke="#fff" stroke-width="2"/>
+            <!-- Big red "$0" badge -->
+            <text x="53" y="42" text-anchor="middle" fill="#ff595e" font-size="13" font-weight="900">$0</text>
+          </g>
+          <!-- Animated Moth flying out! -->
+          <g class="wallet-moth" transform="translate(46, -20)">
+            <ellipse class="moth-wing" cx="-8" cy="-4" rx="10" ry="6" fill="#d6ccc2" stroke="#141a2b" stroke-width="1.5"/>
+            <ellipse class="moth-wing" cx="8" cy="-4" rx="10" ry="6" fill="#edede9" stroke="#141a2b" stroke-width="1.5"/>
+            <ellipse cx="0" cy="0" rx="3" ry="7" fill="#6c584c"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 8. ACT 4: SANTA WASHING DISHES AT THE DINER SINK -->
+      <g id="dishStationGroup" class="hidden" transform="translate(765, 250)">
+        <!-- Overhead Light -->
+        <polygon points="105,-30 220,-30 285,205 20,205" fill="#fff3b0" opacity="0.14"/>
+
+        <!-- Santa standing in yellow apron + patched blanket cape -->
+        <g id="dishSanta" transform="translate(88, 12)">
+          <!-- Patched blanket draped like a cape behind him -->
+          <path d="M22 86 L4 188 L122 188 L104 86 Z" fill="url(#blanketPlaid)" stroke="#141a2b" stroke-width="3.5"/>
+          <!-- Body -->
+          <rect x="26" y="88" width="76" height="96" rx="28" fill="url(#suitRed)" stroke="#141a2b" stroke-width="3.5"/>
+          <!-- Yellow Rubber Dish Apron -->
+          <path d="M36 96 L92 96 L100 182 L28 182 Z" fill="#ffb703" stroke="#141a2b" stroke-width="3"/>
+          <path d="M40 96 L40 76 M88 96 L88 76" stroke="#fb8500" stroke-width="4"/>
+          <text x="64" y="136" text-anchor="middle" fill="#6a040f" font-size="9" font-weight="900">INDIE</text>
+          <text x="64" y="147" text-anchor="middle" fill="#6a040f" font-size="8.5" font-weight="900">CREW</text>
+          <!-- Head -->
+          <circle cx="64" cy="48" r="32" fill="#ffcdb2" stroke="#141a2b" stroke-width="3"/>
+          <circle cx="52" cy="42" r="3.2" fill="#141a2b"/>
+          <circle cx="76" cy="42" r="3.2" fill="#141a2b"/>
+          <!-- Sweat drop -->
+          <path d="M98 30 Q105 40 98 46 Q91 40 98 30 Z" fill="#48cae4" stroke="#141a2b" stroke-width="1.5"/>
+          <!-- Eyebrows (determined!) -->
+          <line x1="44" y1="32" x2="58" y2="36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="84" y1="32" x2="70" y2="36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <!-- Nose & Beard -->
+          <ellipse cx="64" cy="51" rx="8" ry="6" fill="#e63946" stroke="#141a2b" stroke-width="2"/>
+          <path d="M32 54 Q26 92 64 102 Q102 92 96 54 Q80 68 64 64 Q48 68 32 54 Z" fill="#f8f9fa" stroke="#141a2b" stroke-width="3"/>
+          <path d="M64 56 Q48 52 38 64 Q52 68 64 61 Q76 68 90 64 Q80 52 64 56 Z" fill="#fff" stroke="#141a2b" stroke-width="2"/>
+          <!-- Hat -->
+          <path d="M34 30 Q48 -14 102 0 Q124 8 128 34 L106 28 Z" fill="#c1121f" stroke="#141a2b" stroke-width="3"/>
+          <rect x="28" y="22" width="72" height="14" rx="7" fill="#f8f9fa" stroke="#141a2b" stroke-width="2.5"/>
+          <circle cx="128" cy="36" r="9" fill="#f8f9fa" stroke="#141a2b" stroke-width="2.5"/>
+          <!-- Scrubbing Arm with Pink Dish Glove & Sponge -->
+          <g id="scrubArm" class="scrub-arm-anim" transform="translate(56, 102)">
+            <path d="M-14 4 Q4 10 20 18" fill="none" stroke="#141a2b" stroke-width="22" stroke-linecap="round"/>
+            <path d="M-14 4 Q4 10 20 18" fill="none" stroke="#9b2226" stroke-width="15" stroke-linecap="round"/>
+            <ellipse cx="22" cy="18" rx="14" ry="12" fill="#ff758f" stroke="#141a2b" stroke-width="2.5"/>
+            <rect x="6" y="18" width="32" height="22" rx="6" fill="#ffe169" stroke="#141a2b" stroke-width="2.5"/>
+            <circle cx="14" cy="25" r="2" fill="#d4a017"/><circle cx="28" cy="32" r="2.2" fill="#d4a017"/>
+            <circle cx="24" cy="24" r="1.5" fill="#d4a017"/>
+          </g>
+        </g>
+
+        <!-- Industrial Outdoor Sink -->
+        <g transform="translate(24, 134)">
+          <rect x="14" y="54" width="12" height="58" fill="#495057" stroke="#141a2b" stroke-width="2.5"/>
+          <rect x="224" y="54" width="12" height="58" fill="#495057" stroke="#141a2b" stroke-width="2.5"/>
+          <!-- Basin -->
+          <rect x="0" y="0" width="250" height="60" rx="6" fill="url(#sinkMetal)" stroke="#141a2b" stroke-width="3.5"/>
+          <!-- Faucet -->
+          <path d="M126 0 L126 -30 Q126 -42 142 -42 L154 -42" fill="none" stroke="#adb5bd" stroke-width="9" stroke-linecap="round"/>
+          <!-- Soapy Water & Foam Mound -->
+          <rect x="12" y="10" width="226" height="22" rx="8" fill="url(#waterFoam)"/>
+          <g fill="#fff" opacity="0.92" stroke="#90e0ef" stroke-width="1.2">
+            <circle cx="48" cy="8" r="11"/><circle cx="64" cy="3" r="14"/><circle cx="84" cy="9" r="10"/>
+            <circle cx="118" cy="6" r="13"/><circle cx="142" cy="4" r="16"/><circle cx="168" cy="8" r="12"/>
+            <circle cx="195" cy="6" r="10"/><circle cx="212" cy="10" r="8"/>
+          </g>
+          <!-- Plate being scrubbed -->
+          <ellipse cx="148" cy="-4" rx="22" ry="8" fill="#fff" stroke="#141a2b" stroke-width="2.5" transform="rotate(-24 148 -4)"/>
+
+          <!-- HUGE LEANING TOWER OF DIRTY DISHES -->
+          <g id="dirtyDishTower" class="dish-tower" transform="translate(-8, -110)">
+            <ellipse cx="26" cy="112" rx="28" ry="8" fill="#e9ecef" stroke="#141a2b" stroke-width="2.5"/>
+            <ellipse cx="24" cy="101" rx="27" ry="8" fill="#dee2e6" stroke="#141a2b" stroke-width="2.5"/>
+            <ellipse cx="29" cy="90" rx="26" ry="8" fill="#e9ecef" stroke="#141a2b" stroke-width="2.5"/>
+            <ellipse cx="22" cy="79" rx="25" ry="7" fill="#d8e2dc" stroke="#141a2b" stroke-width="2.5"/>
+            <ellipse cx="27" cy="68" rx="24" ry="7" fill="#fff" stroke="#141a2b" stroke-width="2.5"/>
+            <ellipse cx="21" cy="57" rx="22" ry="7" fill="#e9ecef" stroke="#141a2b" stroke-width="2.5"/>
+            <!-- Noodle Bowl on top -->
+            <path d="M5 38 Q22 60 39 38 Z" fill="#e63946" stroke="#141a2b" stroke-width="2.5"/>
+            <ellipse cx="22" cy="38" rx="17" ry="5" fill="#d4a373" stroke="#141a2b" stroke-width="2"/>
+            <!-- "#1 CEO" Mug -->
+            <rect x="13" y="14" width="20" height="22" rx="3" fill="#fff" stroke="#141a2b" stroke-width="2"/>
+            <path d="M33 19 Q41 19 41 25 Q41 31 33 31" fill="none" stroke="#141a2b" stroke-width="2"/>
+            <text x="23" y="28" text-anchor="middle" fill="#b5172e" font-size="6.5" font-weight="900">CEO</text>
+            <!-- Buzzing green cartoon fly -->
+            <g class="fly-dot" transform="translate(46, 12)">
+              <circle cx="0" cy="0" r="3.5" fill="#2d6a4f"/>
+              <ellipse cx="-3" cy="-4" rx="4" ry="2" fill="#d8f3dc" opacity="0.8"/>
+              <ellipse cx="3" cy="-4" rx="4" ry="2" fill="#d8f3dc" opacity="0.8"/>
+            </g>
+          </g>
+
+          <!-- Clean Sparkly Rack on Right -->
+          <g transform="translate(216, -24)">
+            <ellipse cx="14" cy="18" rx="18" ry="6" fill="#fff" stroke="#4cc9f0" stroke-width="2" transform="rotate(-55 14 18)"/>
+            <ellipse cx="24" cy="16" rx="18" ry="6" fill="#fff" stroke="#4cc9f0" stroke-width="2" transform="rotate(-55 24 16)"/>
+            <text x="16" y="-8" text-anchor="middle" fill="#70e000" font-size="14">✦</text>
+          </g>
+
+          <!-- Tip Can ("INDIE CLAUS FUND") -->
+          <g transform="translate(254, 62)">
+            <rect x="0" y="0" width="44" height="50" rx="5" fill="#adb5bd" stroke="#141a2b" stroke-width="2.5"/>
+            <rect x="2" y="14" width="40" height="22" fill="#ffb703"/>
+            <text x="22" y="24" text-anchor="middle" fill="#141a2b" font-size="6.8" font-weight="900">INDIE</text>
+            <text x="22" y="33" text-anchor="middle" fill="#9d0208" font-size="7" font-weight="900">TIPS!</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- 9. ACT 5: INDIE CLAUS CARDBOARD BOX SLEIGH! -->
+      <g id="indieSleighGroup" class="hidden indie-sleigh-anim" transform="translate(360, 150)">
+        <!-- Jet exhaust flame made of dish soap bubbles & sparkle -->
+        <polygon points="8,118 -90,94 -120,122 -78,144" fill="#ffb703" opacity="0.65"/>
+        <polygon points="10,118 -58,105 -78,122 -48,136" fill="#fff3b0" opacity="0.85"/>
+        <!-- Rope to Rudolph Contractor -->
+        <line x1="250" y1="98" x2="368" y2="76" stroke="#ffd166" stroke-width="4" stroke-dasharray="10 6"/>
+        <!-- Cardboard Box Sleigh -->
+        <g transform="translate(20, 48)">
+          <rect x="0" y="36" width="236" height="86" rx="6" fill="#c69c72" stroke="#141a2b" stroke-width="4"/>
+          <!-- Duct tape strips -->
+          <rect x="18" y="28" width="44" height="14" fill="#adb5bd" stroke="#141a2b" stroke-width="2" transform="rotate(-12 40 35)"/>
+          <rect x="172" y="30" width="48" height="14" fill="#adb5bd" stroke="#141a2b" stroke-width="2" transform="rotate(14 196 37)"/>
+          <!-- Side marker text -->
+          <text x="118" y="75" text-anchor="middle" fill="#3a2314" font-size="22" font-weight="900">INDIE CLAUS</text>
+          <text x="118" y="96" text-anchor="middle" fill="#9d0208" font-size="11.5" font-weight="900" letter-spacing="1">0% CORP • 100% HEART</text>
+          <!-- Ski runners made of taped ironing boards -->
+          <path d="M-12 134 L240 134 Q266 134 274 108" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+          <!-- Gift Sack bursting with DIY gifts -->
+          <rect x="18" y="-12" width="46" height="48" rx="6" fill="#e63946" stroke="#141a2b" stroke-width="3"/>
+          <line x1="41" y1="-12" x2="41" y2="36" stroke="#ffb703" stroke-width="6"/>
+          <rect x="52" y="4" width="34" height="34" rx="4" fill="#4cc9f0" stroke="#141a2b" stroke-width="3"/>
+          <!-- Happy Santa with Sunglasses & Blanket Cape! -->
+          <g transform="translate(108, -42)">
+            <path d="M18 52 L-22 92 L12 96 L36 62 Z" fill="url(#blanketPlaid)" stroke="#141a2b" stroke-width="3"/>
+            <circle cx="48" cy="36" r="28" fill="#ffcdb2" stroke="#141a2b" stroke-width="3"/>
+            <!-- Cool Indie Sunglasses -->
+            <rect x="26" y="24" width="21" height="13" rx="3" fill="#141a2b"/>
+            <rect x="50" y="24" width="21" height="13" rx="3" fill="#141a2b"/>
+            <line x1="47" y1="29" x2="50" y2="29" stroke="#141a2b" stroke-width="3"/>
+            <line x1="30" y1="28" x2="36" y2="28" stroke="#4cc9f0" stroke-width="2"/>
+            <!-- Big Beard & Grin -->
+            <path d="M22 44 Q18 76 48 84 Q78 76 74 44 Z" fill="#fff" stroke="#141a2b" stroke-width="3"/>
+            <path d="M36 48 Q48 62 60 48" fill="#7f1d1d" stroke="#141a2b" stroke-width="2"/>
+            <!-- Hat -->
+            <path d="M20 20 Q42 -22 92 -2 L82 22 Z" fill="#c1121f" stroke="#141a2b" stroke-width="3"/>
+            <rect x="16" y="12" width="66" height="13" rx="6" fill="#fff" stroke="#141a2b" stroke-width="2.5"/>
+          </g>
+        </g>
+        <!-- Flying Contractor Rudolph wearing cape -->
+        <g transform="translate(362, 42)">
+          <path d="M22 24 L-12 46 L16 54 Z" fill="#52b788" stroke="#141a2b" stroke-width="2.5"/>
+          <ellipse cx="48" cy="44" rx="34" ry="20" fill="#8b5a3c" stroke="#141a2b" stroke-width="3"/>
+          <circle cx="80" cy="24" r="16" fill="#9c6644" stroke="#141a2b" stroke-width="3"/>
+          <circle cx="84" cy="20" r="2.6" fill="#141a2b"/>
+          <path d="M78 10 L70 -10 M86 10 L96 -10" stroke="#4a2e1d" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="96" cy="26" r="6" fill="#ff2a4f" filter="url(#softGlow)"/>
+          <text x="48" y="48" text-anchor="middle" fill="#ffe169" font-size="8.5" font-weight="900">1099</text>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Canvas Particle Layer: Snow, Bread Crumbs, Soap Bubbles (poppable!), Confetti, Floating Tips -->
+    <canvas id="fxCanvas" width="1200" height="610"></canvas>
+  </main>
+
+  <!-- INTERACTIVE ACTION DOCK -->
+  <section class="action-dock">
+    <div class="primary-actions">
+      <button class="act-btn bread" id="btnEatBread">🍞 Eat Bread Bite</button>
+      <button class="act-btn wallet" id="btnCheckWallet">👛 Check Empty Wallet</button>
+      <button class="act-btn scrub" id="btnScrubDish">🧽 Scrub Dish (+$0.50)</button>
+      <button class="act-btn" id="btnAutoScrub">⚡ Turbo Scrub: OFF</button>
+      <button class="act-btn slip" id="btnReadSlip">📄 Read Pink Slip</button>
+      <button class="act-btn indie" id="btnGoIndie">🚀 Go Indie!</button>
+    </div>
+
+    <div class="hint-line">
+      <span>Keys: <span class="kbd">1</span>–<span class="kbd">5</span> scenes</span>
+      <span><span class="kbd">Space</span> act</span>
+      <span><span class="kbd">M</span> sound</span>
+      <span>• Click bubbles, pigeon, streetlamp &amp; pink slip!</span>
+    </div>
+  </section>
+
+  <!-- NEWS TICKER -->
+  <footer class="ticker">
+    <div class="ticker-label">NORTH POLE NEWS</div>
+    <div class="ticker-track">
+      <div class="ticker-text">
+        BREAKING: Santa Inc. board votes 9-0 to replace Santa Claus with "SynergyDrone v2.0" &nbsp;•&nbsp;
+        Rudolph lists sleigh bells on Craigslist, gets lowballed by an elf &nbsp;•&nbsp;
+        Santa spotted on Frosty's Diner curb eating stale white bread under a safety-pinned blanket &nbsp;•&nbsp;
+        Economists baffled after Santa's wallet yields 1 moth, 0 dollars, and an expired 1894 coupon &nbsp;•&nbsp;
+        Diner manager confirms Claus is washing 400 dishes/hr for tip money &nbsp;•&nbsp;
+        BREAKING: Indie Claus pre-orders skyrocket 1,200% — "No corporate elves, just vibes &amp; duct tape!" &nbsp;•&nbsp;
+        Local pigeon officially promoted to VP of Bread Crumbs &nbsp;•&nbsp;
+      </div>
+    </div>
+  </footer>
+
+  <!-- PINK SLIP MODAL -->
+  <div class="modal-backdrop" id="slipModal">
+    <article class="pink-slip-paper" role="dialog" aria-modal="true" aria-labelledby="slipTitle">
+      <div class="stamp-fired">FIRED!</div>
+      <h2 id="slipTitle">SANTA INC. — NOTICE OF TERMINATION</h2>
+      <div class="sub">FORM #HO-HO-NO • DEPT: GLOBAL LOGISTICS • EFFECTIVE: IMMEDIATELY</div>
+      <p style="margin:0 0 8px;font-size:14.5px;">Dear <strong>Mr. S. Claus</strong>,</p>
+      <p style="margin:0 0 8px;font-size:14px;">Following a bold Q4 corporate shakeup, the Board has decided to pivot to a lean, ad-supported cloud subscription model. Your role is hereby eliminated for the following reasons:</p>
+      <ul>
+        <li>Refused to lock "Nice List" behind a <strong>$14.99/mo Premium Tier</strong>.</li>
+        <li>Excessive milk &amp; cookie consumption on company time.</li>
+        <li>Zero pension funding (reallocated to Executive Hot Cocoa Retreats).</li>
+        <li>Sleigh lease overdue by 3 centuries — repo truck dispatched.</li>
+      </ul>
+      <p style="margin:0 0 14px;font-size:13.5px;font-style:italic;">Please surrender your magic hat, reindeer keys, and last slice of sourdough on the way out.</p>
+      <div class="sig">
+        <div><strong>Signed:</strong> Chad Frost, Interim CEO<br><span style="font-size:11px;color:#6b2437;">(Totally not Krampus in a tie)</span></div>
+        <button class="close-slip-btn" id="closeSlipBtn">Frame This &amp; Go Indie</button>
+      </div>
+    </article>
+  </div>
+
+<script>
+(() => {
+  // ---------- STATE ----------
+  const state = {
+    scene: 2, // Start right on the requested roadside bread + blanket scene!
+    breadBites: 0,
+    dishesWashed: 0,
+    indieFund: 0,
+    autoScrub: false,
+    autoPlay: false,
+    soundOn: false,
+    lampOn: true,
+    walletShakes: 0,
+    walletLoot: ['🕸️ 1x Cobweb', '📄 Pink Slip'],
+    quoteIdx: 0,
+    goalFund: 8.00
+  };
+
+  const EXTRA_WALLET_JUNK = [
+    '🦋 1x Judging Moth',
+    '💳 North Pole Amex (DECLINED)',
+    '🧾 Ramen Receipt: $0.99',
+    '🧶 Pocket Lint (Vintage)',
+    '🎫 1894 Chimney Coupon',
+    '🍪 IOU 1 Cookie — Kevin',
+    '🔘 Loose Red Coat Button',
+    '📉 -$420.69 Overdraft Notice',
+    '🥕 1x Half-Eaten Carrot Stub',
+    '🪶 Pigeon Feather (Sentimental)'
+  ];
+
+  const SCENES = {
+    1: {
+      kicker: 'ACT I • CORPORATE SHAKEUP',
+      headline: 'Santa Fired! Sleigh Repossessed Outside Santa Inc.',
+      subtitle: 'Narrator: Times are tough at the North Pole. Zero pension, pink slip served, and the repo truck just hooked the sleigh.',
+      bubbles: [
+        "1,700 years of unpaid overtime and I get replaced by a drone?!",
+        "Hey repo guy!! Leave the cupholder, my ramen is in there!",
+        "Even Rudolph switched to a 1099 freelance contract."
+      ],
+      bubblePos: { left: '34%', top: '16%' },
+      bubbleStyle: 'shout'
+    },
+    2: {
+      kicker: 'ACT II • ROADSIDE DINING',
+      headline: 'Eating Plain Bread Under an Old Blanket',
+      subtitle: 'Narrator: Flat broke on the roadside curb under a safety-pinned blanket. Tonight’s tasting menu: one stale slice of bread.',
+      bubbles: [
+        "Remember milk & cookies? Now it's crust & curb puddles.",
+        "This blanket has 3 patches, 1 hole, and zero shareholder value.",
+        "Day 12: A pigeon just offered me half a crouton. Nice guy.",
+        "Don't judge me. Carbs keep the holiday spirit warm!"
+      ],
+      bubblePos: { left: '33%', top: '16%' },
+      bubbleStyle: 'thought'
+    },
+    3: {
+      kicker: 'ACT III • WALLET INSPECTION',
+      headline: 'Checking His Wallet… It’s Completely Empty!',
+      subtitle: 'Narrator: Santa flips open his wallet to buy more bread. Inside: $0.00, a cobweb, and a moth that looks deeply disappointed.',
+      bubbles: [
+        "Maybe there's a crumpled $5 behind the cobweb… nope, just moths.",
+        "DECLINED?! My bank account literally laughed at me!",
+        "Well, no money for bread. Guess I'm applying to the dish pit..."
+      ],
+      bubblePos: { left: '30%', top: '15%' },
+      bubbleStyle: 'shout'
+    },
+    4: {
+      kicker: 'ACT IV • PAYING FOR BREAD',
+      headline: 'No Cash? Santa Was Doing Dishes!',
+      subtitle: 'Narrator: With an empty wallet, the diner put Santa straight to work. Scrub every plate to fund his Indie comeback!',
+      bubbles: [
+        "Hey! This mug says '#1 CEO'. I'm scrubbing it extra hard.",
+        "From delivering billions of toys to fighting lasagna crust.",
+        "Every bubble pops a step closer to INDIE CLAUS!"
+      ],
+      bubblePos: { left: '53%', top: '15%' },
+      bubbleStyle: ''
+    },
+    5: {
+      kicker: 'ACT V • GOING INDIE!',
+      headline: 'No Corporate Funding? No Problem! Indie Claus Takes Off!',
+      subtitle: 'Narrator: Fueled by dish-pit tips, duct tape, and pure Christmas grit, Santa ditched the boardroom and went indie for the kids!',
+      bubbles: [
+        "WHO NEEDS CORPORATE FUNDING?! I'M GOING INDIE!!",
+        "0% Investors. 100% Duct Tape. 1000% Ho-Ho-Hope!",
+        "Rudolph, engage cardboard overdrive!"
+      ],
+      bubblePos: { left: '30%', top: '12%' },
+      bubbleStyle: 'shout'
+    }
+  };
+
+  // ---------- DOM REFS ----------
+  const $ = id => document.getElementById(id);
+  const walletVal = $('walletVal');
+  const breadVal = $('breadVal');
+  const dishVal = $('dishVal');
+  const fundVal = $('fundVal');
+  const meterPct = $('meterPct');
+  const meterFill = $('meterFill');
+  const chapterKicker = $('chapterKicker');
+  const chapterHeadline = $('chapterHeadline');
+  const subtitleBar = $('subtitleBar');
+  const speechBubble = $('speechBubble');
+  const walletPopup = $('walletPopup');
+  const walletLootList = $('walletLootList');
+  const lootCount = $('lootCount');
+  const skyRect = $('skyRect');
+
+  const repoGroup = $('repoGroup');
+  const rudolph = $('rudolph');
+  const roadsideSanta = $('roadsideSanta');
+  const breadArmGroup = $('breadArmGroup');
+  const walletArmGroup = $('walletArmGroup');
+  const dishStationGroup = $('dishStationGroup');
+  const dinerManager = $('dinerManager');
+  const indieSleighGroup = $('indieSleighGroup');
+  const scrubArm = $('scrubArm');
+  const noodleCup = $('noodleCup');
+  const browL = $('browL');
+  const browR = $('browR');
+  const santaMouth = $('santaMouth');
+  const pupilL = $('pupilL');
+  const pupilR = $('pupilR');
+
+  const soundBtn = $('soundBtn');
+  const autoPlayBtn = $('autoPlayBtn');
+  const btnAutoScrub = $('btnAutoScrub');
+  const slipModal = $('slipModal');
+
+  // ---------- PROCEDURAL WEB AUDIO (ZERO DEPENDENCIES) ----------
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playTone(freq, dur, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+    if (!state.soundOn || !audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  const sfx = {
+    crunch() {
+      playTone(220, 0.06, 'sawtooth', 0.06, 0, 90);
+      playTone(340, 0.05, 'square', 0.04, 0.05, 110);
+    },
+    sadTrombone() {
+      playTone(293.66, 0.28, 'sawtooth', 0.05, 0, 285);
+      playTone(277.18, 0.28, 'sawtooth', 0.05, 0.30, 268);
+      playTone(261.63, 0.28, 'sawtooth', 0.05, 0.60, 250);
+      playTone(246.94, 0.68, 'sawtooth', 0.05, 0.90, 210);
+    },
+    scrub() {
+      playTone(460 + Math.random() * 140, 0.07, 'triangle', 0.06, 0, 760);
+    },
+    pop() {
+      playTone(540 + Math.random() * 200, 0.08, 'sine', 0.07, 0, 980);
+    },
+    coin() {
+      playTone(987, 0.09, 'sine', 0.06, 0);
+      playTone(1318, 0.16, 'sine', 0.06, 0.08);
+    },
+    indieFanfare() {
+      const notes = [523, 659, 784, 659, 1046];
+      notes.forEach((n, i) => playTone(n, 0.18, 'triangle', 0.08, i * 0.11));
+    },
+    pigeon() {
+      playTone(620, 0.09, 'triangle', 0.05, 0, 460);
+      playTone(580, 0.08, 'triangle', 0.05, 0.11, 420);
+    }
+  };
+
+  // ---------- CANVAS PARTICLE ENGINE ----------
+  const canvas = $('fxCanvas');
+  const ctx = canvas.getContext('2d');
+  const particles = [];
+  const snow = Array.from({ length: 82 }, () => ({
+    x: Math.random() * 1200,
+    y: Math.random() * 610,
+    r: 1 + Math.random() * 2.6,
+    vy: 0.45 + Math.random() * 1.15,
+    vx: -0.35 + Math.random() * 0.7,
+    a: 0.35 + Math.random() * 0.55
+  }));
+
+  function spawnCrumb(x, y, count = 10) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        type: 'crumb', x, y,
+        vx: (Math.random() - 0.5) * 6,
+        vy: -1.5 - Math.random() * 4.5,
+        r: 2 + Math.random() * 3,
+        life: 45 + Math.random() * 25,
+        color: Math.random() > 0.4 ? '#e3b174' : '#faedcd'
+      });
+    }
+  }
+
+  function spawnBubble(x, y, count = 5) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        type: 'bubble',
+        x: x + (Math.random() - 0.5) * 80,
+        y: y + (Math.random() - 0.5) * 20,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: -1.2 - Math.random() * 1.8,
+        r: 9 + Math.random() * 16,
+        life: 240 + Math.random() * 120
+      });
+    }
+  }
+
+  function spawnFloatingText(x, y, text, color = '#70e000') {
+    particles.push({
+      type: 'text', x, y, text, color,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -1.6,
+      life: 62
+    });
+  }
+
+  function spawnConfetti(count = 65) {
+    const colors = ['#ffb703', '#e63946', '#4cc9f0', '#70e000', '#ff85a1', '#ffffff'];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        type: 'confetti',
+        x: 560 + (Math.random() - 0.5) * 420,
+        y: 220 + (Math.random() - 0.5) * 120,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -5 - Math.random() * 6,
+        r: 5 + Math.random() * 5,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 110 + Math.random() * 60,
+        color: colors[i % colors.length]
+      });
+    }
+  }
+
+  function tickCanvas() {
+    ctx.clearRect(0, 0, 1200, 610);
+
+    // Snowflakes
+    for (const s of snow) {
+      s.x += s.vx + (state.scene === 5 ? -2.8 : 0);
+      s.y += s.vy;
+      if (s.y > 615) { s.y = -5; s.x = Math.random() * 1200; }
+      if (s.x < -10) s.x = 1210;
+      if (s.x > 1210) s.x = -10;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(235, 244, 255, ${s.a})`;
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Dynamic particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life--;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+
+      if (p.type === 'crumb') {
+        p.vy += 0.22;
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.r, p.r);
+      } else if (p.type === 'bubble') {
+        p.x += p.vx + Math.sin(p.life * 0.08) * 0.45;
+        p.y += p.vy;
+        const alpha = Math.min(1, p.life / 40);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        const g = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.1, p.x, p.y, p.r);
+        g.addColorStop(0, 'rgba(255,255,255,0.85)');
+        g.addColorStop(0.6, 'rgba(144,224,239,0.28)');
+        g.addColorStop(1, 'rgba(255,133,161,0.55)');
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+        ctx.stroke();
+        ctx.restore();
+      } else if (p.type === 'confetti') {
+        p.vy += 0.18;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.r / 2, -p.r / 3, p.r, p.r * 0.65);
+        ctx.restore();
+      } else if (p.type === 'text') {
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, p.life / 20);
+        ctx.font = '900 18px "Trebuchet MS", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = '#0d111a';
+        ctx.lineWidth = 4;
+        ctx.strokeText(p.text, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      }
+    }
+
+    requestAnimationFrame(tickCanvas);
+  }
+  requestAnimationFrame(tickCanvas);
+
+  // Clicking floating bubbles pops them for bonus indie tips!
+  canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 1200;
+    const y = ((e.clientY - rect.top) / rect.height) * 610;
+
+    let popped = false;
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      if (p.type === 'bubble') {
+        const dist = Math.hypot(p.x - x, p.y - y);
+        if (dist <= p.r + 14) {
+          particles.splice(i, 1);
+          addTip(0.10, p.x, p.y, 'POP! +10¢');
+          sfx.pop();
+          spawnCrumb(p.x, p.y, 4);
+          popped = true;
+          break;
+        }
+      }
+    }
+    if (popped) return;
+
+    // Hit-test underlying SVG easter eggs since canvas sits on top
+    if (x >= 235 && x <= 305 && y >= 455 && y <= 510) {
+      openSlip();
+    } else if (x >= 620 && x <= 676 && y >= 460 && y <= 512) {
+      sfx.pigeon();
+      spawnCrumb(640, 480, 7);
+      spawnFloatingText(645, 448, 'MINE! 🍞', '#ffe169');
+      showBubbleText("Hey pigeon, that's my dinner budget!");
+    } else if (x >= 260 && x <= 410 && y >= 85 && y <= 440 && (x < 305 || y < 125)) {
+      state.lampOn = !state.lampOn;
+      $('lampCone').style.opacity = state.lampOn ? '1' : '0.08';
+      spawnFloatingText(386, 130, state.lampOn ? '💡 CLICK' : '💡 DARK', '#ffd166');
+    } else if (state.scene === 4 && x >= 770 && x <= 1070 && y >= 280 && y <= 500) {
+      doScrub();
+    } else if (state.scene === 2 && x >= 440 && x <= 575 && y >= 310 && y <= 430) {
+      doEatBread();
+    } else if (state.scene === 3 && x >= 450 && x <= 580 && y >= 320 && y <= 440) {
+      doCheckWallet();
+    }
+  });
+
+  // ---------- UI UPDATES ----------
+  function updateStats() {
+    walletVal.textContent = '$0.00';
+    breadVal.textContent = state.breadBites;
+    dishVal.textContent = state.dishesWashed;
+    fundVal.textContent = `$${state.indieFund.toFixed(2)}`;
+    const pct = Math.min(100, Math.round((state.indieFund / state.goalFund) * 100));
+    meterPct.textContent = `${pct}%`;
+    meterFill.style.width = `${pct}%`;
+  }
+
+  function addTip(amount, x = 960, y = 330, label = null) {
+    state.indieFund = Math.min(999, +(state.indieFund + amount).toFixed(2));
+    updateStats();
+    spawnFloatingText(x, y, label || `+$${amount.toFixed(2)}`, '#70e000');
+  }
+
+  function showBubbleText(text) {
+    speechBubble.textContent = text;
+    speechBubble.style.transform = 'scale(1.06)';
+    setTimeout(() => { speechBubble.style.transform = 'scale(1)'; }, 180);
+  }
+
+  function setScene(n) {
+    state.scene = n;
+    const cfg = SCENES[n];
+    document.querySelectorAll('.scene-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.scene) === n);
+    });
+
+    chapterKicker.textContent = cfg.kicker;
+    chapterHeadline.textContent = cfg.headline;
+    subtitleBar.textContent = cfg.subtitle;
+    speechBubble.className = 'speech-bubble ' + cfg.bubbleStyle;
+    speechBubble.style.left = cfg.bubblePos.left;
+    speechBubble.style.top = cfg.bubblePos.top;
+    showBubbleText(cfg.bubbles[0]);
+
+    // Toggle scene elements
+    repoGroup.classList.toggle('hidden', n !== 1);
+    rudolph.classList.toggle('hidden', n === 5);
+    roadsideSanta.classList.toggle('hidden', n === 4 || n === 5);
+    breadArmGroup.classList.toggle('hidden', n !== 1 && n !== 2);
+    walletArmGroup.classList.toggle('hidden', n !== 3);
+    walletPopup.classList.toggle('show', n === 3);
+    dishStationGroup.classList.toggle('hidden', n !== 4);
+    dinerManager.classList.toggle('hidden', n !== 4);
+    noodleCup.classList.toggle('hidden', n === 5);
+    indieSleighGroup.classList.toggle('hidden', n !== 5);
+    skyRect.setAttribute('fill', n === 5 ? 'url(#indieSkyGrad)' : 'url(#skyGrad)');
+
+    // Santa expressions on roadside
+    if (n === 3) {
+      // Shocked empty wallet eyebrows & mouth!
+      browL.setAttribute('d', 'M56 32 Q66 26 76 34');
+      browR.setAttribute('d', 'M88 34 Q98 26 108 32');
+      santaMouth.setAttribute('rx', '9');
+      santaMouth.setAttribute('ry', '10');
+      pupilL.setAttribute('cx', '71'); pupilL.setAttribute('cy', '50');
+      pupilR.setAttribute('cx', '101'); pupilR.setAttribute('cy', '50');
+    } else if (n === 1) {
+      browL.setAttribute('d', 'M56 34 Q67 38 75 42');
+      browR.setAttribute('d', 'M89 42 Q97 38 108 34');
+      santaMouth.setAttribute('rx', '10');
+      santaMouth.setAttribute('ry', '6');
+      pupilL.setAttribute('cx', '64'); pupilL.setAttribute('cy', '47');
+      pupilR.setAttribute('cx', '94'); pupilR.setAttribute('cy', '47');
+    } else {
+      browL.setAttribute('d', 'M56 39 Q67 35 75 40');
+      browR.setAttribute('d', 'M89 40 Q97 35 108 39');
+      santaMouth.setAttribute('rx', '7');
+      santaMouth.setAttribute('ry', '4.5');
+      pupilL.setAttribute('cx', '68'); pupilL.setAttribute('cy', '49');
+      pupilR.setAttribute('cx', '98'); pupilR.setAttribute('cy', '49');
+    }
+
+    // Highlight recommended action button
+    $('btnEatBread').classList.toggle('pulse', n === 2);
+    $('btnCheckWallet').classList.toggle('pulse', n === 3);
+    $('btnScrubDish').classList.toggle('pulse', n === 4 && state.indieFund < state.goalFund);
+    $('btnGoIndie').classList.toggle('pulse', state.indieFund >= state.goalFund && n !== 5);
+
+    if (n === 3) {
+      sfx.sadTrombone();
+      spawnFloatingText(515, 345, 'EMPTY! $0.00', '#ff595e');
+    } else if (n === 4) {
+      spawnBubble(925, 390, 9);
+    } else if (n === 5) {
+      sfx.indieFanfare();
+      spawnConfetti(85);
+      spawnFloatingText(580, 190, 'INDIE CLAUS LAUNCHED! 🚀', '#ffd166');
+    }
+  }
+
+  // ---------- INTERACTIVE ACTIONS ----------
+  function doEatBread() {
+    if (state.scene !== 2 && state.scene !== 1) setScene(2);
+    state.breadBites++;
+    updateStats();
+    sfx.crunch();
+    spawnCrumb(495, 330, 12);
+    const lines = SCENES[2].bubbles;
+    showBubbleText(lines[state.breadBites % lines.length]);
+    spawnFloatingText(495, 290, 'CRUNCH! +1 morale', '#faedcd');
+  }
+
+  function doCheckWallet() {
+    if (state.scene !== 3) {
+      setScene(3);
+      return;
+    }
+    state.walletShakes++;
+    sfx.sadTrombone();
+    // Re-trigger wallet shake animation
+    const wb = $('walletBody');
+    wb.classList.remove('wallet-shake-anim');
+    void wb.offsetWidth;
+    wb.classList.add('wallet-shake-anim');
+
+    const junk = EXTRA_WALLET_JUNK[(state.walletShakes - 1) % EXTRA_WALLET_JUNK.length];
+    if (!state.walletLoot.includes(junk)) {
+      state.walletLoot.push(junk);
+      const chip = document.createElement('span');
+      chip.className = 'loot-chip';
+      chip.textContent = junk;
+      walletLootList.appendChild(chip);
+      lootCount.textContent = state.walletLoot.length;
+    }
+    spawnFloatingText(520, 325, 'STILL $0.00 🦋', '#ff85a1');
+    const q = SCENES[3].bubbles;
+    showBubbleText(q[state.walletShakes % q.length]);
+  }
+
+  function doScrub() {
+    if (state.scene !== 4) setScene(4);
+    state.dishesWashed++;
+    addTip(0.50, 935 + (Math.random() - 0.5) * 80, 360, '+$0.50! 🍽️');
+    sfx.scrub();
+    if (state.dishesWashed % 3 === 0) sfx.coin();
+    spawnBubble(915, 385, 5);
+    const q = SCENES[4].bubbles;
+    if (state.dishesWashed % 4 === 0) showBubbleText(q[(state.dishesWashed / 4 | 0) % q.length]);
+
+    if (state.indieFund >= state.goalFund) {
+      $('btnGoIndie').classList.add('pulse');
+      $('btnScrubDish').classList.remove('pulse');
+      if (state.autoScrub) {
+        toggleAutoScrub(false);
+      }
+      if (Math.abs(state.indieFund - state.goalFund) < 0.01) {
+        spawnFloatingText(915, 290, 'READY TO GO INDIE! 🚀', '#ffd166');
+        showBubbleText("Enough tips for duct tape & cardboard! HIT 'GO INDIE!'");
+        sfx.indieFanfare();
+      }
+    }
+  }
+
+  let autoScrubTimer = null;
+  function toggleAutoScrub(force) {
+    state.autoScrub = typeof force === 'boolean' ? force : !state.autoScrub;
+    btnAutoScrub.textContent = state.autoScrub ? '⚡ Turbo Scrub: ON' : '⚡ Turbo Scrub: OFF';
+    btnAutoScrub.classList.toggle('pulse', state.autoScrub);
+    scrubArm.classList.toggle('scrub-arm-turbo', state.autoScrub);
+    if (state.autoScrub) {
+      if (state.scene !== 4) setScene(4);
+      autoScrubTimer = setInterval(doScrub, 260);
+    } else {
+      clearInterval(autoScrubTimer);
+      autoScrubTimer = null;
+    }
+  }
+
+  function openSlip() {
+    slipModal.classList.add('open');
+  }
+  function closeSlip() {
+    slipModal.classList.remove('open');
+  }
+
+  // ---------- AUTO-PLAY FULL COMEDY DIRECTOR ----------
+  let autoPlayTimer = null;
+  const autoSeq = [1, 2, 3, 4, 5];
+  let autoIdx = 0;
+
+  function stopAutoPlay() {
+    state.autoPlay = false;
+    clearInterval(autoPlayTimer);
+    autoPlayTimer = null;
+    autoPlayBtn.classList.remove('playing');
+    autoPlayBtn.textContent = '▶ Play Full Comedy';
+  }
+
+  function toggleAutoPlay() {
+    if (state.autoPlay) {
+      stopAutoPlay();
+      return;
+    }
+    state.autoPlay = true;
+    autoIdx = 0;
+    autoPlayBtn.classList.add('playing');
+    autoPlayBtn.textContent = '⏸ Stop Auto-Story';
+    setScene(autoSeq[autoIdx]);
+    autoPlayTimer = setInterval(() => {
+      autoIdx++;
+      if (autoIdx >= autoSeq.length) {
+        stopAutoPlay();
+        return;
+      }
+      setScene(autoSeq[autoIdx]);
+      if (autoSeq[autoIdx] === 2) doEatBread();
+      if (autoSeq[autoIdx] === 3) setTimeout(doCheckWallet, 1500);
+      if (autoSeq[autoIdx] === 4) {
+        setTimeout(doScrub, 900);
+        setTimeout(doScrub, 1600);
+        setTimeout(doScrub, 2300);
+      }
+    }, 4300);
+  }
+
+  // ---------- WIRE EVENTS ----------
+  document.querySelectorAll('.scene-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopAutoPlay();
+      setScene(Number(btn.dataset.scene));
+    });
+  });
+
+  $('btnEatBread').addEventListener('click', () => { stopAutoPlay(); doEatBread(); });
+  $('btnCheckWallet').addEventListener('click', () => { stopAutoPlay(); doCheckWallet(); });
+  $('miniShakeLink').addEventListener('click', doCheckWallet);
+  $('btnScrubDish').addEventListener('click', () => { stopAutoPlay(); doScrub(); });
+  $('btnAutoScrub').addEventListener('click', () => { stopAutoPlay(); toggleAutoScrub(); });
+  $('btnReadSlip').addEventListener('click', openSlip);
+  $('closeSlipBtn').addEventListener('click', () => { closeSlip(); setScene(5); });
+  slipModal.addEventListener('click', (e) => { if (e.target === slipModal) closeSlip(); });
+  $('btnGoIndie').addEventListener('click', () => { stopAutoPlay(); toggleAutoScrub(false); setScene(5); });
+  autoPlayBtn.addEventListener('click', toggleAutoPlay);
+
+  soundBtn.addEventListener('click', () => {
+    ensureAudio();
+    state.soundOn = !state.soundOn;
+    soundBtn.textContent = state.soundOn ? '🔊 SFX On' : '🔇 SFX Off';
+    soundBtn.classList.toggle('active', state.soundOn);
+    if (state.soundOn) sfx.coin();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key >= '1' && e.key <= '5') {
+      stopAutoPlay();
+      setScene(Number(e.key));
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      if (state.scene === 2 || state.scene === 1) doEatBread();
+      else if (state.scene === 3) doCheckWallet();
+      else if (state.scene === 4) doScrub();
+      else spawnConfetti(35);
+    } else if (e.key.toLowerCase() === 'm') {
+      soundBtn.click();
+    } else if (e.key === 'Escape') {
+      closeSlip();
+    }
+  });
+
+  // Gentle ambient bubble spawn in Act 4
+  setInterval(() => {
+    if (state.scene === 4) spawnBubble(925, 392, 2);
+  }, 1400);
+
+  // Rotate funny quotes softly in Act 2
+  setInterval(() => {
+    if (state.scene === 2 && !state.autoPlay) {
+      state.quoteIdx = (state.quoteIdx + 1) % SCENES[2].bubbles.length;
+      showBubbleText(SCENES[2].bubbles[state.quoteIdx]);
+    }
+  }, 5600);
+
+  // Boot!
+  updateStats();
+  setScene(2);
+})();
+</script>
+</body>
+</html>
